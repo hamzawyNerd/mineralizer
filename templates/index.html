@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Mineralizer | Public instance demo</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="page">
+        <header class="hero">
+            <p class="eyebrow">Computer vision · public-data demo</p>
+            <h1>Mineralizer</h1>
+            <p>This demo segments generic instances in public microscopy images. It does not assign mineral labels.</p>
+        </header>
+
+        <section class="panel controls" aria-labelledby="input-title">
+            <h2 id="input-title">Choose an image</h2>
+            <form id="upload-form">
+                <label class="file-label" for="image-file">Upload an image</label>
+                <input id="image-file" name="image" type="file" accept="image/*">
+                <button class="primary" type="submit">Segment instances</button>
+            </form>
+            <div class="sample-list">
+                <span>Or try a public sample:</span>
+                {% for sample in public_samples %}
+                    <button class="sample-button" type="button" data-sample="{{ sample }}">{{ loop.index }}</button>
+                {% else %}
+                    <span class="muted">No sample images are available.</span>
+                {% endfor %}
+            </div>
+            <p id="status" class="status" role="status" aria-live="polite"></p>
+        </section>
+
+        <section class="panel results" aria-labelledby="results-title">
+            <div class="section-heading">
+                <div>
+                    <h2 id="results-title">Instance results</h2>
+                    <p id="summary" class="muted">Choose an image to begin.</p>
+                </div>
+                <div class="actions">
+                    <button id="draw-toggle" type="button" disabled>Draw instance</button>
+                    <button id="finish-drawing" type="button" disabled>Finish polygon</button>
+                    <button id="delete-selected" type="button" disabled>Delete selected</button>
+                    <button id="export" type="button" disabled>Export Excel</button>
+                    <button id="clear" type="button" disabled>Clear</button>
+                </div>
+            </div>
+            <div id="canvas-wrap" class="canvas-wrap" hidden>
+                <img id="source-image" alt="Uploaded or public microscopy image">
+                <svg id="overlay" role="img" aria-label="Detected instance polygons"></svg>
+            </div>
+            <p class="hint">In edit mode, draw a polygon by clicking points on the image, then select “Finish polygon.” Select a polygon to delete it. Confidence is shown only when supplied by the model.</p>
+        </section>
+    </main>
+    <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+</body>
+</html>

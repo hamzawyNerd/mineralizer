@@ -1,0 +1,22 @@
+{
+  "0": {
+    "code": "g",
+    "name": "garnet"
+  },
+  "1": {
+    "code": "gs",
+    "name": "green silica"
+  },
+  "2": {
+    "code": "il",
+    "name": "ilmenite"
+  },
+  "3": {
+    "code": "r",
+    "name": "rutile"
+  },
+  "4": {
+    "code": "z",
+    "name": "zircon"
+  }
+}

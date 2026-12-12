@@ -1,0 +1,5 @@
+path: data/public_instances
+train: images/train
+val: images/val
+names:
+- instances
