@@ -1,0 +1,9 @@
+{
+  "evaluation": "public one-class model on synthetic grain images",
+  "seed": 20261213,
+  "image_count": 20,
+  "mean_absolute_count_error_instances_per_image": 2.8,
+  "exact_count_match_percent": 0.0,
+  "mean_absolute_area_fraction_error_percentage_points": 2.173209635416667,
+  "mean_foreground_mask_iou": 0.7676488132495367
+}

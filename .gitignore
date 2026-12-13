@@ -4,6 +4,7 @@ __pycache__/
 venv/
 .env
 .ipynb_checkpoints/
+.streamlit/secrets.toml
 
 *.pt
 *.bmp
@@ -21,3 +22,4 @@ runs/
 *.xlsx
 *.csv
 *.mp4
+!docs/screenshots/*.png
